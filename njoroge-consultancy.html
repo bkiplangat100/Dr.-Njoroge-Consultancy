@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Njoroge — Mind & Healing Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f4ef;--bg2:#f0ece4;--ink:#1c1c1c;--ink2:#3a3a3a;--muted:#8c8c8c;
+  --teal:#2e7d74;--teal-d:#235f58;--teal-pale:#eaf3f2;
+  --sand:#c8aa7a;--sand-pale:#f5ede0;
+  --line:rgba(28,28,28,0.1);--radius:3px;
+  --ff-serif:'Libre Baskerville',Georgia,serif;
+  --ff-sans:'Jost',sans-serif;
+  --ease:0.35s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--ff-sans);background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--ff-sans);cursor:pointer}
+select,input,textarea{font-family:var(--ff-sans)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+/* NAV */
+#nav{position:fixed;inset:0 0 auto 0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;background:rgba(247,244,239,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow var(--ease)}
+#nav.scrolled{box-shadow:0 4px 40px rgba(0,0,0,0.07)}
+.nav-wordmark{font-family:var(--ff-serif);font-size:17px;letter-spacing:0.01em;color:var(--ink)}
+.nav-wordmark span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:12px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink2);transition:color var(--ease)}
+.nav-links a:hover{color:var(--teal)}
+.nav-book{font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#fff!important;background:var(--teal);padding:10px 26px;border-radius:var(--radius);transition:background var(--ease),transform var(--ease)}
+.nav-book:hover{background:var(--teal-d)!important;transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.burger i{display:block;width:22px;height:1.5px;background:var(--ink);transition:all 0.3s;border-radius:2px}
+.burger.open i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#drawer{display:none;position:fixed;inset:72px 0 0 0;background:var(--bg);z-index:850;flex-direction:column;padding:48px 32px;gap:28px;border-top:1px solid var(--line);overflow-y:auto}
+#drawer.open{display:flex}
+#drawer a{font-family:var(--ff-serif);font-size:28px;font-weight:400;color:var(--ink);transition:color var(--ease)}
+#drawer a:hover{color:var(--teal)}
+.drawer-sub{margin-top:auto;font-size:13px;color:var(--muted);letter-spacing:0.06em}
+
+/* STRIP */
+#strip{margin-top:72px;background:var(--teal);padding:14px 64px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+#strip p{font-size:12px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.75)}
+#strip a{font-family:var(--ff-serif);font-size:20px;color:#fff;letter-spacing:0.04em;transition:opacity var(--ease)}
+#strip a:hover{opacity:0.8}
+.strip-rule{width:1px;height:20px;background:rgba(255,255,255,0.25)}
+
+/* HERO */
+#hero{min-height:calc(100vh - 108px);display:grid;grid-template-columns:1fr 420px;overflow:hidden}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:96px 80px 96px 64px}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);margin-bottom:32px;display:flex;align-items:center;gap:14px}
+.hero-eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--teal);flex-shrink:0}
+.hero-title{font-family:var(--ff-serif);font-size:clamp(44px,5.5vw,80px);font-weight:400;line-height:1.08;color:var(--ink);margin-bottom:32px;letter-spacing:-0.01em}
+.hero-title em{font-style:italic;color:var(--teal)}
+.hero-body{font-size:16px;font-weight:300;line-height:1.85;color:var(--ink2);max-width:480px;margin-bottom:52px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;border-radius:var(--radius);border:none;transition:all var(--ease)}
+.btn-solid{background:var(--teal);color:#fff}
+.btn-solid:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 12px 32px rgba(46,125,116,0.28)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(28,28,28,0.2)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.hero-panel{background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:64px 48px;position:relative;overflow:hidden}
+.hero-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(46,125,116,0.35) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,rgba(200,170,122,0.15) 0%,transparent 70%)}
+.panel-inner{position:relative;z-index:1}
+.panel-tag{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);margin-bottom:40px}
+.panel-services{list-style:none;display:flex;flex-direction:column}
+.panel-services li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-family:var(--ff-serif);font-size:17px;font-weight:400;color:rgba(255,255,255,0.82);display:flex;align-items:center;justify-content:space-between;letter-spacing:0.01em;transition:color var(--ease)}
+.panel-services li:first-child{border-top:1px solid rgba(255,255,255,0.07)}
+.panel-services li .arr{font-size:18px;color:var(--teal);opacity:0;transform:translateX(-6px);transition:all var(--ease)}
+.panel-services li:hover{color:#fff}
+.panel-services li:hover .arr{opacity:1;transform:translateX(0)}
+.panel-stat-row{display:flex;margin-top:48px;border-top:1px solid rgba(255,255,255,0.1);padding-top:32px}
+.panel-stat{flex:1;padding-right:24px;border-right:1px solid rgba(255,255,255,0.08)}
+.panel-stat:last-child{border-right:none;padding-right:0;padding-left:24px}
+.panel-stat:first-child{padding-left:0}
+.stat-n{font-family:var(--ff-serif);font-size:36px;font-weight:400;color:#fff;line-height:1;margin-bottom:6px}
+.stat-l{font-size:11px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4)}
+
+/* ABOUT */
+#about{background:var(--bg2);padding:128px 64px;overflow:hidden}
+.about-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.eyebrow-line{font-size:11px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.eyebrow-line::before{content:'';width:36px;height:1px;background:var(--teal);display:block;flex-shrink:0}
+.section-heading{font-family:var(--ff-serif);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.18;color:var(--ink);margin-bottom:32px;letter-spacing:-0.01em}
+.section-heading em{font-style:italic;color:var(--teal)}
+.body-text{font-size:15px;font-weight:300;line-height:1.9;color:var(--ink2);margin-bottom:18px}
+.about-right{display:flex;flex-direction:column;gap:40px}
+.about-quote{font-family:var(--ff-serif);font-size:21px;font-style:italic;font-weight:400;line-height:1.65;color:var(--ink);padding-left:28px;border-left:2px solid var(--sand);letter-spacing:0.01em}
+.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.practice-item{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;transition:border-color var(--ease),transform var(--ease)}
+.practice-item:hover{border-color:var(--teal);transform:translateY(-2px)}
+.practice-item h4{font-family:var(--ff-serif);font-size:14px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.practice-item p{font-size:12px;font-weight:300;color:var(--muted);line-height:1.6}
+
+/* SERVICES */
+#services{background:var(--bg);padding:128px 64px}
+.services-head{max-width:1100px;margin:0 auto 72px;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.services-head h2{font-family:var(--ff-serif);font-size:clamp(28px,3vw,46px);font-weight:400;line-height:1.18;color:var(--ink);max-width:520px;letter-spacing:-0.01em}
+.services-head h2 em{font-style:italic;color:var(--teal)}
+.services-head p{font-size:14px;font-weight:300;line-height:1.8;color:var(--muted);max-width:320px}
+.services-list{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.svc{background:var(--bg);padding:44px 36px;transition:background var(--ease);position:relative;overflow:hidden}
+.svc::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform var(--ease)}
+.svc:hover{background:var(--teal-pale)}
+.svc:hover::after{transform:scaleX(1)}
+.svc-num{font-family:var(--ff-serif);font-size:13px;font-weight:400;color:var(--sand);margin-bottom:24px;display:block;letter-spacing:0.06em}
+.svc h3{font-family:var(--ff-serif);font-size:20px;font-weight:400;color:var(--ink);margin-bottom:14px;line-height:1.3;letter-spacing:-0.01em}
+.svc p{font-size:14px;font-weight:300;line-height:1.8;color:var(--ink2)}
+
+/* BOOKING */
+#booking{background:var(--ink);padding:128px 64px;position:relative;overflow:hidden}
+#booking::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(46,125,116,0.18) 0%,transparent 65%);pointer-events:none}
+#booking::after{content:'';position:absolute;bottom:-200px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(200,170,122,0.1) 0%,transparent 65%);pointer-events:none}
+.booking-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:96px;align-items:start;position:relative;z-index:1}
+.booking-meta{padding-top:8px}
+.eyebrow-sand{font-size:11px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.eyebrow-sand::before{content:'';width:36px;height:1px;background:var(--sand);display:block;flex-shrink:0}
+.booking-meta h2{font-family:var(--ff-serif);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.15;color:#fff;margin-bottom:28px;letter-spacing:-0.01em}
+.booking-meta > p{font-size:15px;font-weight:300;line-height:1.85;color:rgba(255,255,255,0.5);margin-bottom:52px}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.step:last-child{border-bottom:none}
+.step-n{font-family:var(--ff-serif);font-size:13px;color:var(--teal);flex-shrink:0;margin-top:2px;letter-spacing:0.06em;width:20px}
+.step-t{font-size:14px;font-weight:300;line-height:1.7;color:rgba(255,255,255,0.55)}
+.step-t strong{font-weight:500;color:rgba(255,255,255,0.8)}
+.form-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:4px;padding:52px 44px;backdrop-filter:blur(12px)}
+.form-card-title{font-family:var(--ff-serif);font-size:24px;font-weight:400;color:#fff;margin-bottom:6px}
+.form-card-sub{font-size:13px;font-weight:300;color:rgba(255,255,255,0.35);margin-bottom:40px;letter-spacing:0.02em}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.f-group label{font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35)}
+.f-group input,.f-group select,.f-group textarea{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:13px 16px;color:rgba(255,255,255,0.9);font-size:14px;font-weight:300;outline:none;transition:border-color var(--ease),background var(--ease);width:100%}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--teal);background:rgba(255,255,255,0.09)}
+.f-group input::placeholder,.f-group textarea::placeholder{color:rgba(255,255,255,0.2)}
+.f-group select option{background:#1c1c1c;color:#fff}
+.f-group textarea{resize:vertical;min-height:88px}
+.btn-submit{width:100%;padding:16px;background:var(--teal);color:#fff;border:none;border-radius:var(--radius);font-size:12px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;margin-top:8px;transition:background var(--ease),transform var(--ease),box-shadow var(--ease)}
+.btn-submit:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 12px 36px rgba(46,125,116,0.35)}
+
+/* SESSIONS */
+#sessions{display:none;background:var(--bg2);padding:96px 64px}
+#sessions.active{display:block}
+.sessions-top{max-width:1100px;margin:0 auto 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sessions-top h2{font-family:var(--ff-serif);font-size:32px;font-weight:400;color:var(--ink)}
+.btn-clear{background:none;border:1px solid rgba(180,60,60,0.3);color:rgba(180,60,60,0.7);padding:8px 20px;border-radius:var(--radius);font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;transition:all var(--ease)}
+.btn-clear:hover{background:rgba(180,60,60,0.06);border-color:rgba(180,60,60,0.6)}
+.sessions-cards{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.s-card{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--radius);padding:28px 28px 28px 24px;position:relative}
+.s-card-type{font-size:10px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.s-card-name{font-family:var(--ff-serif);font-size:19px;font-weight:400;color:var(--ink);margin-bottom:10px}
+.s-card-meta{font-size:13px;font-weight:300;color:var(--muted);line-height:1.8}
+.s-card-note{font-size:13px;font-weight:300;font-style:italic;color:var(--ink2);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.s-card-badge{display:inline-block;margin-top:16px;padding:4px 12px;background:var(--teal-pale);color:var(--teal);font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border-radius:20px}
+.s-card-del{position:absolute;top:16px;right:16px;background:none;border:1px solid rgba(180,60,60,0.25);color:rgba(180,60,60,0.5);width:28px;height:28px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all var(--ease)}
+.s-card-del:hover{background:rgba(180,60,60,0.08)}
+
+/* CONTACT */
+#contact{background:var(--bg);padding:128px 64px}
+.contact-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:96px;align-items:start}
+.contact-left h2{font-family:var(--ff-serif);font-size:clamp(28px,3vw,46px);font-weight:400;line-height:1.18;color:var(--ink);margin-bottom:24px;letter-spacing:-0.01em}
+.contact-left > p{font-size:15px;font-weight:300;line-height:1.85;color:var(--ink2);margin-bottom:56px}
+.contact-items{display:flex;flex-direction:column;gap:28px}
+.c-item{display:flex;gap:20px;align-items:flex-start}
+.c-icon{width:42px;height:42px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-icon svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-text h4{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.c-text p,.c-text a{font-size:15px;font-weight:400;color:var(--ink);line-height:1.5}
+.c-text a{transition:color var(--ease)}
+.c-text a:hover{color:var(--teal)}
+.c-text .sub{font-size:13px;font-weight:300;color:var(--muted);margin-top:2px}
+.enquiry-card{background:var(--bg2);border:1px solid var(--line);border-top:2px solid var(--sand);border-radius:4px;padding:52px 44px}
+.enquiry-card h3{font-family:var(--ff-serif);font-size:24px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.enquiry-card .sub{font-size:13px;font-weight:300;color:var(--muted);margin-bottom:36px}
+.enquiry-card .f-group label{color:var(--muted)}
+.enquiry-card .f-group input,.enquiry-card .f-group select,.enquiry-card .f-group textarea{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.enquiry-card .f-group input:focus,.enquiry-card .f-group select:focus,.enquiry-card .f-group textarea:focus{border-color:var(--teal);background:#fff}
+.enquiry-card .f-group input::placeholder,.enquiry-card .f-group textarea::placeholder{color:rgba(28,28,28,0.25)}
+.enquiry-card .f-group select option{background:#fff;color:var(--ink)}
+.btn-enq{width:100%;padding:16px;background:var(--ink);color:#fff;border:none;border-radius:var(--radius);font-size:12px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;margin-top:8px;transition:background var(--ease),transform var(--ease)}
+.btn-enq:hover{background:var(--teal);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:72px 64px 40px}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:64px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:36px}
+.footer-brand{font-family:var(--ff-serif);font-size:20px;font-weight:400;color:#fff;letter-spacing:0.01em}
+.footer-brand span{color:var(--teal)}
+.footer-brand .footer-sub{display:block;font-size:13px;font-family:var(--ff-sans);font-weight:300;color:rgba(255,255,255,0.35);letter-spacing:0.06em;margin-top:4px}
+.footer-desc{font-size:14px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.38);max-width:280px;margin-top:16px}
+.footer-col h5{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col a{font-size:14px;font-weight:300;color:rgba(255,255,255,0.5);transition:color var(--ease)}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-bottom p{font-size:12px;font-weight:300;color:rgba(255,255,255,0.25);letter-spacing:0.04em}
+.footer-bottom a{font-size:12px;font-weight:300;color:var(--teal);letter-spacing:0.06em;transition:opacity var(--ease)}
+.footer-bottom a:hover{opacity:0.7}
+
+/* TOAST */
+#toast{position:fixed;bottom:32px;right:32px;background:var(--ink);color:rgba(255,255,255,0.9);padding:16px 24px;border-radius:var(--radius);border-left:3px solid var(--teal);font-size:14px;font-weight:300;box-shadow:0 20px 60px rgba(0,0,0,0.2);z-index:9000;max-width:340px;transform:translateY(16px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+#toast.err{border-left-color:rgba(200,80,80,0.8)}
+
+/* MODAL */
+#modal{display:none;position:fixed;inset:0;background:rgba(28,28,28,0.65);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;padding:24px}
+#modal.open{display:flex}
+.modal-box{background:var(--bg);border-radius:4px;padding:56px 48px;max-width:460px;width:100%;text-align:center;border-top:2px solid var(--teal);animation:up 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+.modal-box h3{font-family:var(--ff-serif);font-size:28px;font-weight:400;color:var(--ink);margin-bottom:12px}
+.modal-box p{font-size:15px;font-weight:300;line-height:1.7;color:var(--muted);margin-bottom:8px}
+.modal-wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:14px 32px;border-radius:var(--radius);font-size:13px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;margin-top:24px;transition:all var(--ease)}
+.modal-wa:hover{background:#1da851;transform:translateY(-2px)}
+.modal-close{display:block;margin:18px auto 0;background:none;border:none;font-size:13px;font-weight:300;color:var(--muted);cursor:pointer;letter-spacing:0.06em;text-decoration:underline}
+
+/* ANIMATIONS */
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #nav{padding:0 32px}
+  .nav-links{gap:28px}
+  #hero{grid-template-columns:1fr}
+  .hero-copy{padding:72px 32px}
+  .hero-panel{display:none}
+  #about,#services,#booking,#contact,footer,#sessions{padding-left:32px;padding-right:32px}
+  .about-grid,.booking-wrap,.contact-wrap{grid-template-columns:1fr;gap:56px}
+  .services-list{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  #strip{padding:14px 32px}
+}
+@media(max-width:768px){
+  #nav{padding:0 20px}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-copy{padding:56px 20px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{text-align:center;justify-content:center}
+  #about{padding:80px 20px}
+  .about-grid{gap:48px}
+  .practice-grid{grid-template-columns:1fr}
+  #services{padding:80px 20px}
+  .services-head{flex-direction:column;align-items:flex-start}
+  .services-list{grid-template-columns:1fr}
+  #booking{padding:80px 20px}
+  .booking-wrap{gap:48px}
+  .form-card{padding:36px 24px}
+  .f-row{grid-template-columns:1fr}
+  #contact{padding:80px 20px}
+  .enquiry-card{padding:36px 24px}
+  #sessions{padding:64px 20px}
+  footer{padding:56px 20px 32px}
+  .footer-grid{grid-template-columns:1fr;gap:40px}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  #strip{padding:12px 20px;gap:12px}
+  .strip-rule{display:none}
+  .modal-box{padding:40px 28px}
+  #toast{left:16px;right:16px;bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<div id="drawer">
+  <a href="#hero" onclick="closeDrawer()">Home</a>
+  <a href="#about" onclick="closeDrawer()">About</a>
+  <a href="#services" onclick="closeDrawer()">Services</a>
+  <a href="#sessions" id="drawerSessions" style="display:none" onclick="closeDrawer()">My Sessions</a>
+  <a href="#booking" onclick="closeDrawer()">Book a Session</a>
+  <a href="#contact" onclick="closeDrawer()">Contact</a>
+  <p class="drawer-sub">Helpline &nbsp;&middot;&nbsp; 0722 326 898</p>
+</div>
+
+<nav id="nav">
+  <div class="nav-wordmark">Dr. <span>Njoroge</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#sessions" id="navSessions" style="display:none">My Sessions</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-book">Book Session</a></li>
+  </ul>
+  <button class="burger" id="burger" onclick="toggleDrawer()" aria-label="Menu">
+    <i></i><i></i><i></i>
+  </button>
+</nav>
+
+<div id="strip">
+  <p>24/7 Mental Health Helpline</p>
+  <div class="strip-rule"></div>
+  <a href="tel:0722326898">0722 326 898</a>
+  <div class="strip-rule"></div>
+  <p>You are not alone. Help is always here.</p>
+</div>
+
+<section id="hero">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">Mind &amp; Healing Centre &mdash; Nairobi</div>
+    <h1 class="hero-title">
+      Healing the mind,<br>
+      <em>restoring</em> the<br>
+      whole person.
+    </h1>
+    <p class="hero-body">
+      Compassionate, evidence-based care in clinical psychology and oncology support.
+      Dr. Njoroge walks alongside you through every chapter of your healing journey.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-solid">Book a Session</a>
+      <a href="#about" class="btn btn-ghost">Our Approach</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-inner">
+      <div class="panel-tag">Areas of Practice</div>
+      <ul class="panel-services">
+        <li>Individual Psychotherapy <span class="arr">&#8594;</span></li>
+        <li>Mental Health Assessment <span class="arr">&#8594;</span></li>
+        <li>Oncology &amp; Cancer Support <span class="arr">&#8594;</span></li>
+        <li>Chemotherapy Care <span class="arr">&#8594;</span></li>
+        <li>Trauma &amp; PTSD Treatment <span class="arr">&#8594;</span></li>
+        <li>Grief &amp; Bereavement Therapy <span class="arr">&#8594;</span></li>
+        <li>Family &amp; Couples Therapy <span class="arr">&#8594;</span></li>
+      </ul>
+      <div class="panel-stat-row">
+        <div class="panel-stat"><div class="stat-n">12+</div><div class="stat-l">Years Practice</div></div>
+        <div class="panel-stat"><div class="stat-n">2K+</div><div class="stat-l">Patients</div></div>
+        <div class="panel-stat"><div class="stat-n">98%</div><div class="stat-l">Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="eyebrow-line">About Dr. Njoroge</div>
+      <h2 class="section-heading">A physician of the <em>mind</em> and the soul</h2>
+      <p class="body-text">Dr. Njoroge is a distinguished clinical psychologist and mental health consultant with a specialised background in oncology psychology — the intersection of cancer medicine and mental wellness.</p>
+      <p class="body-text">Her approach is holistic and deeply human. Whether supporting a patient through the psychological weight of a cancer diagnosis, navigating trauma, or rebuilding emotional resilience, Dr. Njoroge meets every individual with dignity and unwavering compassion.</p>
+      <p class="body-text">Over more than a decade of dedicated practice, she has become one of Kenya's most trusted voices in integrated mental health and psycho-oncology care.</p>
+      <a href="#booking" class="btn btn-solid" style="margin-top:40px">Schedule a Consultation</a>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-quote">"Healing is not about erasing pain &mdash; it is about transforming it into strength, meaning, and a renewed sense of self."</div>
+      <div class="practice-grid">
+        <div class="practice-item"><h4>Clinical Psychology</h4><p>Individual therapy rooted in CBT, psychodynamic &amp; integrative approaches</p></div>
+        <div class="practice-item"><h4>Psycho-oncology</h4><p>Mental care through cancer diagnosis, treatment &amp; survivorship</p></div>
+        <div class="practice-item"><h4>Trauma Therapy</h4><p>EMDR &amp; trauma-focused care for PTSD and life-altering events</p></div>
+        <div class="practice-item"><h4>Family Therapy</h4><p>Rebuilding trust, communication and connection in relationships</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="services-head reveal">
+    <h2>Specialised care for every <em>chapter</em> of healing</h2>
+    <p>Each service is tailored to your individual circumstances, delivered with clinical excellence and genuine compassion.</p>
+  </div>
+  <div class="services-list reveal">
+    <div class="svc"><span class="svc-num">01</span><h3>Individual Psychotherapy</h3><p>One-on-one sessions tailored to your unique psychological needs, grounded in evidence-based methods for lasting emotional wellbeing.</p></div>
+    <div class="svc"><span class="svc-num">02</span><h3>Cancer &amp; Oncology Support</h3><p>Specialised psychological support for cancer patients and survivors &mdash; addressing the emotional and existential impact of diagnosis and treatment.</p></div>
+    <div class="svc"><span class="svc-num">03</span><h3>Chemotherapy Psychological Care</h3><p>Dedicated mental health support through chemotherapy cycles, managing anxiety, cognitive effects, and building psychological resilience.</p></div>
+    <div class="svc"><span class="svc-num">04</span><h3>Trauma &amp; PTSD Therapy</h3><p>Evidence-based EMDR and trauma-focused therapy for post-traumatic stress, childhood trauma, abuse, and life-altering experiences.</p></div>
+    <div class="svc"><span class="svc-num">05</span><h3>Family &amp; Couples Therapy</h3><p>Guiding families and partners through communication breakdowns, relational conflict, and life transitions &mdash; rebuilding trust and intimacy.</p></div>
+    <div class="svc"><span class="svc-num">06</span><h3>Grief &amp; Bereavement Counselling</h3><p>Compassionate support for navigating loss &mdash; whether through illness, death, or life change &mdash; with space to grieve and find meaning.</p></div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="booking-meta reveal">
+      <div class="eyebrow-sand">Book a Session</div>
+      <h2>Your healing journey begins with one step</h2>
+      <p>Sessions are available in-person and virtually. All bookings are confirmed directly with Dr. Njoroge's office for a personalised, confidential experience.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">01</div><div class="step-t">Fill in your session details and preferred date in the form</div></div>
+        <div class="step"><div class="step-n">02</div><div class="step-t">Your request is saved on your device and you will be connected via WhatsApp</div></div>
+        <div class="step"><div class="step-n">03</div><div class="step-t">Confirm directly with Dr. Njoroge &mdash; <strong>0722 326 898</strong></div></div>
+        <div class="step"><div class="step-n">04</div><div class="step-t">Receive your confirmation and prepare for your session</div></div>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <div class="form-card-title">Request a Session</div>
+      <div class="form-card-sub">Details are stored privately on your browser</div>
+      <div class="f-row">
+        <div class="f-group"><label>First Name</label><input type="text" id="b_fname"></div>
+        <div class="f-group"><label>Last Name</label><input type="text" id="b_lname"></div>
+      </div>
+      <div class="f-group"><label>Phone Number</label><input type="tel" id="b_phone"></div>
+      <div class="f-group">
+        <label>Session Type</label>
+        <select id="b_type">
+          <option value="">Select a service</option>
+          <option>Individual Psychotherapy</option>
+          <option>Cancer &amp; Oncology Support</option>
+          <option>Chemotherapy Psychological Care</option>
+          <option>Trauma &amp; PTSD Therapy</option>
+          <option>Family &amp; Couples Therapy</option>
+          <option>Grief &amp; Bereavement Counselling</option>
+          <option>General Mental Health Consultation</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Preferred Date</label><input type="date" id="b_date"></div>
+        <div class="f-group">
+          <label>Preferred Time</label>
+          <select id="b_time">
+            <option value="">Select time</option>
+            <option>08:00 AM</option><option>09:00 AM</option><option>10:00 AM</option>
+            <option>11:00 AM</option><option>01:00 PM</option><option>02:00 PM</option>
+            <option>03:00 PM</option><option>04:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-group">
+        <label>Session Mode</label>
+        <select id="b_mode">
+          <option value="">Select mode</option>
+          <option>In-Person Visit</option>
+          <option>Virtual (Video Call)</option>
+          <option>Phone Consultation</option>
+        </select>
+      </div>
+      <div class="f-group"><label>Brief Note (Optional)</label><textarea id="b_note" placeholder="Anything you'd like Dr. Njoroge to know beforehand&hellip;"></textarea></div>
+      <button class="btn-submit" onclick="bookSession()">Request Session</button>
+    </div>
+  </div>
+</section>
+
+<section id="sessions">
+  <div class="sessions-top">
+    <div>
+      <div class="eyebrow-line" style="margin-bottom:8px">Your Records</div>
+      <h2 style="font-family:var(--ff-serif);font-size:32px;font-weight:400;color:var(--ink)">Booked Sessions</h2>
+    </div>
+    <button class="btn-clear" onclick="clearAll()">Clear All</button>
+  </div>
+  <div class="sessions-cards" id="sessionsGrid"></div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <div class="eyebrow-line">Get in Touch</div>
+      <h2>We are here to help you</h2>
+      <p>Reach out for any enquiries about services, session fees, medical cover, referrals, or general mental health guidance. Every message is handled with discretion and care.</p>
+      <div class="contact-items">
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="c-text"><h4>Helpline &amp; Bookings</h4><a href="tel:0722326898">0722 326 898</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div class="c-text"><h4>WhatsApp Enquiries</h4><a href="https://wa.me/254722326898" target="_blank">Chat on WhatsApp</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="c-text"><h4>Office Hours</h4><p>Monday &ndash; Friday, 8:00 AM &ndash; 6:00 PM</p><p class="sub">Saturday, 9:00 AM &ndash; 1:00 PM</p></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="c-text"><h4>Location</h4><p>Nairobi, Kenya</p><p class="sub">Virtual sessions available nationwide</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="enquiry-card reveal">
+      <h3>Send an Enquiry</h3>
+      <p class="sub">We respond within 24 hours</p>
+      <div class="f-group"><label>Your Name</label><input type="text" id="e_name"></div>
+      <div class="f-group"><label>Phone or Email</label><input type="text" id="e_contact"></div>
+      <div class="f-group">
+        <label>Subject</label>
+        <select id="e_subject">
+          <option value="">Select a subject</option>
+          <option>General Enquiry</option>
+          <option>Session Fees &amp; Packages</option>
+          <option>Medical Insurance Cover</option>
+          <option>Cancer Support Services</option>
+          <option>Referral from Physician</option>
+          <option>Corporate Wellness</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="f-group"><label>Your Message</label><textarea id="e_message" style="min-height:120px"></textarea></div>
+      <button class="btn-enq" onclick="sendEnquiry()">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Dr. <span>Njoroge</span><span class="footer-sub">Mind &amp; Healing Centre</span></div>
+      <p class="footer-desc">Compassionate psychological care and oncology support for individuals, families, and communities across Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Individual Therapy</a></li>
+        <li><a href="#services">Cancer Support</a></li>
+        <li><a href="#services">Chemotherapy Care</a></li>
+        <li><a href="#services">Trauma Therapy</a></li>
+        <li><a href="#services">Grief Counselling</a></li>
+        <li><a href="#services">Family Therapy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#about">About Dr. Njoroge</a></li>
+        <li><a href="#booking">Book a Session</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="tel:0722326898">Call: 0722 326 898</a></li>
+        <li><a href="https://wa.me/254722326898" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Dr. Njoroge Mind &amp; Healing Centre. All rights reserved.</p>
+    <a href="tel:0722326898">0722 326 898</a>
+  </div>
+</footer>
+
+<div id="modal">
+  <div class="modal-box">
+    <h3>Session Requested</h3>
+    <p>Your session details have been saved to your browser.</p>
+    <p>Please contact Dr. Njoroge to confirm your appointment.</p>
+    <a class="modal-wa" id="waLink" href="#" target="_blank">Confirm via WhatsApp</a>
+    <button class="modal-close" onclick="closeModal()">Dismiss</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+function toggleDrawer(){
+  const open=document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('burger').classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('burger').classList.remove('open');
+  document.body.style.overflow='';
+}
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);ro.unobserve(e.target);}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+function getSessions(){try{return JSON.parse(localStorage.getItem('njoroge_sessions')||'[]');}catch{return[];}}
+function putSessions(s){localStorage.setItem('njoroge_sessions',JSON.stringify(s));}
+
+function renderSessions(){
+  const sessions=getSessions();
+  const show=sessions.length>0;
+  document.getElementById('sessions').classList.toggle('active',show);
+  document.getElementById('navSessions').style.display=show?'block':'none';
+  document.getElementById('drawerSessions').style.display=show?'block':'none';
+  document.getElementById('sessionsGrid').innerHTML=sessions.map((s,i)=>`
+    <div class="s-card">
+      <button class="s-card-del" onclick="delSession(${i})">&#x2715;</button>
+      <div class="s-card-type">${s.type||'Consultation'}</div>
+      <div class="s-card-name">${s.name}</div>
+      <div class="s-card-meta">${s.date||'Date TBD'} &middot; ${s.time||'Time TBD'}<br>${s.mode||'Mode TBD'} &middot; ${s.phone}</div>
+      ${s.note?`<div class="s-card-note">&ldquo;${s.note}&rdquo;</div>`:''}
+      <span class="s-card-badge">Pending Confirmation</span>
+    </div>
+  `).join('');
+}
+
+function delSession(i){
+  const s=getSessions();s.splice(i,1);putSessions(s);renderSessions();
+  toast('Session removed.',true);
+}
+function clearAll(){
+  if(!confirm('Remove all saved sessions?'))return;
+  localStorage.removeItem('njoroge_sessions');renderSessions();
+  toast('Sessions cleared.',true);
+}
+
+function bookSession(){
+  const v=id=>document.getElementById(id).value.trim();
+  const fname=v('b_fname'),lname=v('b_lname'),phone=v('b_phone');
+  const type=v('b_type'),date=v('b_date'),time=v('b_time'),mode=v('b_mode'),note=v('b_note');
+  if(!fname||!lname)return toast('Please enter your full name.');
+  if(!phone)return toast('Please enter your phone number.');
+  if(!type)return toast('Please select a session type.');
+  if(!date)return toast('Please choose a preferred date.');
+  if(!time)return toast('Please choose a preferred time.');
+  if(!mode)return toast('Please select a session mode.');
+  const session={name:`${fname} ${lname}`,phone,type,date,time,mode,note,id:Date.now()};
+  const sessions=getSessions();sessions.unshift(session);putSessions(sessions);renderSessions();
+  const msg=encodeURIComponent(
+    `Hello Dr. Njoroge,\n\nI would like to confirm a session booking:\n\nName: ${session.name}\nPhone: ${phone}\nService: ${type}\nDate: ${date}\nTime: ${time}\nMode: ${mode}`+
+    (note?`\nNote: ${note}`:'')+`\n\nKindly confirm this appointment. Thank you.`
+  );
+  document.getElementById('waLink').href=`https://wa.me/254722326898?text=${msg}`;
+  document.getElementById('modal').classList.add('open');
+  ['b_fname','b_lname','b_phone','b_note'].forEach(id=>document.getElementById(id).value='');
+  ['b_type','b_time','b_mode'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  document.getElementById('b_date').value='';
+}
+
+function sendEnquiry(){
+  const v=id=>document.getElementById(id).value.trim();
+  const name=v('e_name'),contact=v('e_contact'),subject=v('e_subject'),message=v('e_message');
+  if(!name)return toast('Please enter your name.');
+  if(!contact)return toast('Please enter your phone or email.');
+  if(!subject)return toast('Please select a subject.');
+  if(!message)return toast('Please write your message.');
+  const msg=encodeURIComponent(`Hello Dr. Njoroge,\n\nName: ${name}\nContact: ${contact}\nSubject: ${subject}\n\n${message}\n\nThank you.`);
+  window.open(`https://wa.me/254722326898?text=${msg}`,'_blank');
+  toast('Opening WhatsApp with your enquiry...');
+  ['e_name','e_contact','e_message'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('e_subject').selectedIndex=0;
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+
+function toast(msg,err=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='show'+(err?' err':'');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.className='',3500);
+}
+
+document.getElementById('b_date').min=new Date().toISOString().split('T')[0];
+renderSessions();
+</script>
+</body>
+</html>
